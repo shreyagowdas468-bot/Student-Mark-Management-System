@@ -1,0 +1,178 @@
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f, #334155);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+.dashboard-header {
+    padding: 30px 15px;
+}
+
+.dashboard-header h2 {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #cbd5e1;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+}
+
+/* Summary Cards */
+
+.summary-card {
+    padding: 25px 15px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    min-height: 155px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.summary-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.students-card {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+.average-card {
+    background: linear-gradient(135deg, #0d9488, #115e59);
+}
+
+.passed-card {
+    background: linear-gradient(135deg, #16a34a, #166534);
+}
+
+.failed-card {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+}
+
+/* Main Cards */
+
+.card {
+    background: rgba(255, 255, 255, 0.97);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h4 {
+    color: #17365d;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.btn {
+    border-radius: 7px;
+    font-weight: 600;
+    padding: 9px 16px;
+}
+
+.btn-primary {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #17365d;
+    color: white;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background-color: #eaf2ff;
+}
+
+.table td {
+    color: #334155;
+}
+
+hr {
+    border-color: #cbd5e1;
+}
+
+footer {
+    color: #cbd5e1;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+    .dashboard-header h2 {
+        font-size: 23px;
+    }
+
+    .dashboard-header p {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .summary-card {
+        padding: 18px 8px;
+        min-height: 140px;
+    }
+
+    .summary-card h3 {
+        font-size: 24px;
+    }
+
+    .summary-card p {
+        font-size: 12px;
+    }
+}
