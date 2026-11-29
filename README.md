@@ -1,0 +1,67 @@
+# Student Mark Management System
+
+## About the Project
+The Student Mark Management System is a web-based application developed to manage student marks efficiently. It allows users to add, view, update, delete, and search student records.
+
+The system also provides dashboard statistics and reports to make student performance analysis easier.
+
+## Technologies Used
+- Java
+- Spring Boot
+- Spring Data JPA
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- Bootstrap
+
+## Features
+- Add student marks
+- View all student records
+- Update student details and marks
+- Delete student records
+- Search students by ID
+- Calculate average marks
+- Display pass/fail status
+- View top scorers
+- Generate subject-wise results
+- View marks threshold reports
+- Dashboard with student statistics
+
+## Project Structure
+```text
+StudentMarkManagementSystem1/
+├── src/
+│   └── main/
+│       ├── java/
+│       └── resources/
+│           ├── static/
+│           │   ├── index.html
+│           │   ├── css/
+│           │   └── js/
+│           └── application.properties
+├── pom.xml
+└── mvnw
+```
+
+## Requirements
+- Java Development Kit (JDK)
+- MySQL Server
+- Spring Tools for Eclipse or another Java IDE
+- Maven
+
+## How to Run the Project
+1. Clone or download this repository.
+2. Open the project in Spring Tools for Eclipse.
+3. Configure your MySQL database connection in `application.properties`.
+4. Make sure your MySQL server is running.
+5. Run the Spring Boot application.
+6. Open your browser and visit:
+
+   `http://localhost:8080`
+
+## Purpose
+This project was developed as a mini project to understand Java programming, Spring Boot, database connectivity, and web application development.
+
+## Author
+**Shreya Gowda**
