@@ -59,6 +59,8 @@ StudentMarkManagementSystem1/
 6. Open your browser and visit:
 
    `http://localhost:8080`
+Deployment project link:https://student-mark-management-system-production-eac738f6.up.railway.app
+
 
 ## Purpose
 This project was developed as a mini project to understand Java programming, Spring Boot, database connectivity, and web application development.
