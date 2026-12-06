@@ -1,9 +1,6 @@
 # Student Mark Management System
 
-## About the Project
-The Student Mark Management System is a web-based application developed to manage student marks efficiently. It allows users to add, view, update, delete, and search student records.
-
-The system also provides dashboard statistics and reports to make student performance analysis easier.
+A web-based application developed using Java, Spring Boot and MySQL to manage student marks and academic records. The system also provides dashboard statistics and reports to make student performance analysis easier.
 
 ## Technologies Used
 - Java
@@ -27,10 +24,12 @@ The system also provides dashboard statistics and reports to make student perfor
 - Generate subject-wise results
 - View marks threshold reports
 - Dashboard with student statistics
+- USN field for student identification
+- Student name validation
 
 ## Project Structure
 ```text
-StudentMarkManagementSystem1/
+Student-Mark-Management-System/
 ├── src/
 │   └── main/
 │       ├── java/
@@ -41,7 +40,7 @@ StudentMarkManagementSystem1/
 │           │   └── js/
 │           └── application.properties
 ├── pom.xml
-└── mvnw
+└── README.md
 ```
 
 ## Requirements
@@ -56,14 +55,27 @@ StudentMarkManagementSystem1/
 3. Configure your MySQL database connection in `application.properties`.
 4. Make sure your MySQL server is running.
 5. Run the Spring Boot application.
-6. Open your browser and visit:
+6. Open your browser and visit `http://localhost:8080`.
 
-   `http://localhost:8080`
-Deployment project link:https://student-mark-management-system-production-eac738f6.up.railway.app
-
+## Live Deployment
+[Open Student Mark Management System](https://student-mark-management-system-production-eac738f6.up.railway.app/)
 
 ## Purpose
 This project was developed as a mini project to understand Java programming, Spring Boot, database connectivity, and web application development.
 
 ## Author
 **Shreya Gowda**
+
+## Project Screenshots
+
+### 1. Dashboard
+![Dashboard](Screenshot%202026-11-29%20220137.png)
+
+### 2. Student Records
+![Student Records](Screenshot%202026-11-29%20220149.png)
+
+### 3. Student Management
+![Student Management](Screenshot%202026-11-29%20220159.png)
+
+### 4. Reports
+![Reports](Screenshot%202026-11-29%20220209.png)
