@@ -67,15 +67,4 @@ This project was developed as a mini project to understand Java programming, Spr
 **Shreya Gowda**
 
 ## Project Screenshots
-
-### 1. Dashboard
-![Dashboard](Screenshot%202026-11-29%20220137.png)
-
-### 2. Student Records
-![Student Records](Screenshot%202026-11-29%20220149.png)
-
-### 3. Student Management
-![Student Management](Screenshot%202026-11-29%20220159.png)
-
-### 4. Reports
-![Reports](Screenshot%202026-11-29%20220209.png)
+ 
