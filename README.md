@@ -65,7 +65,6 @@ This project was developed as a mini project to understand Java programming, Spr
 
 ## Author
 **Shreya Gowda**
-
 ## Project Screenshots
 
 ### Dashboard
