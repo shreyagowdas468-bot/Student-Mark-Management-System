@@ -5,6 +5,7 @@ const markForm = document.getElementById("markForm");
 
 let allStudentMarks = [];
 
+// Passing marks based on subject
 function getPassingMarks(subject) {
     const subjectName = subject.trim().toLowerCase();
 
@@ -18,6 +19,14 @@ function getPassingMarks(subject) {
     return passingCriteria[subjectName] || 35;
 }
 
+// Allow only letters and spaces in student name
+const studentNameInput = document.getElementById("studentName");
+
+studentNameInput.addEventListener("input", function () {
+    this.value = this.value.replace(/[^A-Za-z ]/g, "");
+});
+
+// Dashboard calculation
 function updateDashboard() {
     const total = allStudentMarks.length;
 
@@ -35,7 +44,9 @@ function updateDashboard() {
         }
     });
 
-    const average = total > 0 ? (totalMarks / total).toFixed(2) : 0;
+    const average = total > 0
+        ? (totalMarks / total).toFixed(2)
+        : 0;
 
     document.getElementById("totalStudents").textContent = total;
     document.getElementById("averageMarks").textContent = average + "%";
@@ -43,12 +54,14 @@ function updateDashboard() {
     document.getElementById("failedStudents").textContent = failed;
 }
 
+// Display student records
 function displayMarks(marks) {
     const table = document.getElementById("markTable");
     table.innerHTML = "";
 
     if (marks.length === 0) {
-        table.innerHTML = '<tr><td colspan="7">No records found</td></tr>';
+        table.innerHTML =
+            '<tr><td colspan="7">No records found</td></tr>';
         return;
     }
 
@@ -61,7 +74,7 @@ function displayMarks(marks) {
 
         table.innerHTML += `
             <tr>
-                <td>${mark.studentId}</td>
+                <td>${mark.usn || ""}</td>
                 <td>${mark.studentName}</td>
                 <td>${mark.subject}</td>
                 <td>${mark.marks}</td>
@@ -79,6 +92,7 @@ function displayMarks(marks) {
     });
 }
 
+// Get all student records
 async function getAllMarks() {
     try {
         const response = await fetch(API_URL);
@@ -97,6 +111,7 @@ async function getAllMarks() {
     }
 }
 
+// Search student by name
 function searchStudent() {
     const searchValue = document.getElementById("searchStudent")
         .value.trim().toLowerCase();
@@ -108,21 +123,25 @@ function searchStudent() {
     displayMarks(filteredMarks);
 }
 
+// Add or update student marks
 markForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const studentId = document.getElementById("studentId").value;
 
     const mark = {
+        usn: document.getElementById("usn").value.trim(),
         studentName: document.getElementById("studentName").value.trim(),
         subject: document.getElementById("subject").value.trim(),
         marks: Number(document.getElementById("marks").value),
         examDate: document.getElementById("examDate").value
     };
 
-    if (!mark.studentName || !mark.subject || !mark.examDate ||
-        mark.marks < 0 || mark.marks > 100) {
-        alert("Please enter valid details and marks between 0 and 100.");
+    if (!mark.usn || !mark.studentName || !mark.subject ||
+        !mark.examDate || mark.marks < 0 || mark.marks > 100 ||
+        !/^[A-Za-z ]+$/.test(mark.studentName)) {
+
+        alert("Please enter valid details. Student name must contain only letters and spaces, and marks must be between 0 and 100.");
         return;
     }
 
@@ -142,7 +161,9 @@ markForm.addEventListener("submit", async function(event) {
             throw new Error("Unable to save student marks");
         }
 
-        alert(studentId ? "Marks updated successfully!" : "Marks saved successfully!");
+        alert(studentId
+            ? "Marks updated successfully!"
+            : "Marks saved successfully!");
 
         markForm.reset();
         document.getElementById("studentId").value = "";
@@ -154,6 +175,7 @@ markForm.addEventListener("submit", async function(event) {
     }
 });
 
+// Edit student record
 async function editMark(id) {
     try {
         const response = await fetch(`${API_URL}/${id}`);
@@ -165,6 +187,7 @@ async function editMark(id) {
         const mark = await response.json();
 
         document.getElementById("studentId").value = mark.studentId;
+        document.getElementById("usn").value = mark.usn || "";
         document.getElementById("studentName").value = mark.studentName;
         document.getElementById("subject").value = mark.subject;
         document.getElementById("marks").value = mark.marks;
@@ -177,6 +200,7 @@ async function editMark(id) {
     }
 }
 
+// Delete student record
 async function deleteMark(id) {
     if (!confirm("Are you sure you want to delete this record?")) {
         return;
@@ -200,6 +224,7 @@ async function deleteMark(id) {
     }
 }
 
+// Generate reports
 async function generateReport(url) {
     try {
         const response = await fetch(url);
@@ -214,14 +239,15 @@ async function generateReport(url) {
         table.innerHTML = "";
 
         if (marks.length === 0) {
-            table.innerHTML = '<tr><td colspan="5">No records found</td></tr>';
+            table.innerHTML =
+                '<tr><td colspan="5">No records found</td></tr>';
             return;
         }
 
         marks.forEach(mark => {
             table.innerHTML += `
                 <tr>
-                    <td>${mark.studentId}</td>
+                    <td>${mark.usn || ""}</td>
                     <td>${mark.studentName}</td>
                     <td>${mark.subject}</td>
                     <td>${mark.marks}</td>
@@ -235,28 +261,36 @@ async function generateReport(url) {
     }
 }
 
+// Threshold report
 function getThresholdReport() {
     const minMarks = document.getElementById("minMarks").value;
 
-    if (minMarks === "" || Number(minMarks) < 0 || Number(minMarks) > 100) {
+    if (minMarks === "" || Number(minMarks) < 0 ||
+        Number(minMarks) > 100) {
         alert("Enter a minimum mark between 0 and 100.");
         return;
     }
 
-    generateReport(`${API_URL}/reports/threshold?minMarks=${minMarks}`);
+    generateReport(
+        `${API_URL}/reports/threshold?minMarks=${minMarks}`
+    );
 }
 
+// Subject-wise report
 function getSubjectReport() {
     const subject = document.getElementById("reportSubject").value.trim();
 
     if (!subject) {
-        alert("Please enter a subject name.");
+        alert("Please select a subject.");
         return;
     }
 
-    generateReport(`${API_URL}/reports/subject?subject=${encodeURIComponent(subject)}`);
+    generateReport(
+        `${API_URL}/reports/subject?subject=${encodeURIComponent(subject)}`
+    );
 }
 
+// Top scorers report
 function getTopReport() {
     const limit = Number(document.getElementById("topLimit").value);
 
@@ -268,4 +302,5 @@ function getTopReport() {
     generateReport(`${API_URL}/reports/top?limit=${limit}`);
 }
 
+// Load records when page opens
 getAllMarks();

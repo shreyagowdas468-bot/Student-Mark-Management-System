@@ -14,6 +14,11 @@ public class StudentMark {
     @Column(name = "StudentID")
     private Integer studentId;
 
+    @NotBlank(message = "USN is required")
+    @Size(max = 20)
+    @Column(name = "USN", length = 20)
+    private String usn;
+
     @NotBlank(message = "Student name is required")
     @Size(max = 100)
     @Column(name = "StudentName", nullable = false, length = 100)
@@ -40,6 +45,14 @@ public class StudentMark {
 
     public void setStudentId(Integer studentId) {
         this.studentId = studentId;
+    }
+
+    public String getUsn() {
+        return usn;
+    }
+
+    public void setUsn(String usn) {
+        this.usn = usn;
     }
 
     public String getStudentName() {

@@ -18,7 +18,6 @@
     </div>
 
     <!-- Dashboard Summary Cards -->
-
     <div class="row g-4 mb-4">
 
         <div class="col-md-3 col-6">
@@ -56,7 +55,6 @@
     </div>
 
     <!-- Add Student Marks -->
-
     <div class="card p-4 mb-4">
         <h4>Add Student Marks</h4>
 
@@ -64,8 +62,15 @@
             <input type="hidden" id="studentId">
 
             <div class="mb-3">
+                <label class="form-label">USN</label>
+                <input type="text" id="usn" class="form-control"
+                       maxlength="20" placeholder="Enter Student USN" required>
+            </div>
+
+            <div class="mb-3">
                 <label class="form-label">Student Name</label>
-                <input type="text" id="studentName" class="form-control" required>
+                <input type="text" id="studentName" class="form-control"
+                       maxlength="100" placeholder="Enter Student Name" required>
             </div>
 
             <div class="mb-3">
@@ -81,7 +86,8 @@
 
             <div class="mb-3">
                 <label class="form-label">Marks</label>
-                <input type="number" id="marks" class="form-control" min="0" max="100" required>
+                <input type="number" id="marks" class="form-control"
+                       min="0" max="100" required>
             </div>
 
             <div class="mb-3">
@@ -95,14 +101,13 @@
     </div>
 
     <!-- Student Records -->
-
     <div class="card p-4 mb-4">
         <h4>Student Records</h4>
 
         <div class="mb-3">
             <input type="text" id="searchStudent" class="form-control"
-            placeholder="Search student by name..."
-            oninput="searchStudent()">
+                   placeholder="Search student by name..."
+                   oninput="searchStudent()">
         </div>
 
         <button class="btn btn-success mb-3" onclick="getAllMarks()">Refresh Records</button>
@@ -111,9 +116,9 @@
             <table class="table table-bordered table-striped">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>USN</th>
                         <th>Student Name</th>
-                        <th>Subject</th>
+                        <th>Subject Name</th>
                         <th>Marks</th>
                         <th>Status</th>
                         <th>Exam Date</th>
@@ -126,13 +131,13 @@
     </div>
 
     <!-- Reports -->
-
     <div class="card p-4 mb-4">
         <h4>Reports</h4>
 
         <div class="mb-3">
             <label class="form-label">Marks Threshold</label>
-            <input type="number" id="minMarks" class="form-control" min="0" max="100" placeholder="Enter minimum marks">
+            <input type="number" id="minMarks" class="form-control"
+                   min="0" max="100" placeholder="Enter minimum marks">
             <button class="btn btn-primary mt-2" onclick="getThresholdReport()">Generate Threshold Report</button>
         </div>
 
@@ -140,7 +145,13 @@
 
         <div class="mb-3">
             <label class="form-label">Subject-wise Report</label>
-            <input type="text" id="reportSubject" class="form-control" placeholder="Enter subject name">
+            <select id="reportSubject" class="form-control">
+                <option value="">Select Subject</option>
+                <option value="Java">Java</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computer Networks">Computer Networks</option>
+                <option value="DBMS">DBMS</option>
+            </select>
             <button class="btn btn-primary mt-2" onclick="getSubjectReport()">Generate Subject Report</button>
         </div>
 
@@ -158,9 +169,9 @@
             <table class="table table-bordered table-striped">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>USN</th>
                         <th>Student Name</th>
-                        <th>Subject</th>
+                        <th>Subject Name</th>
                         <th>Marks</th>
                         <th>Exam Date</th>
                     </tr>
